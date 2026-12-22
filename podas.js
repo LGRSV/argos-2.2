@@ -1,6 +1,6 @@
 // Camada Podas: a programação de poda (áreas do mapa do Thaynan) pintada pelo que as OS de poda da OS_STATUS dizem, as divisas de quadra,
 // as OS de poda em aberto e o TEEP dos lotes de 2026. Tudo refeito junto com o resto do mapa (gera/podas.py).
-import {planilha, baixa} from './xlsx.js?v=12221635';
+import {planilha, baixa} from './xlsx.js?v=12221644';
 export const PCOR = {exec_2026: '#22c55e', exec_2025: '#facc15', em_execucao: '#fb923c', pendentes: '#60a5fa'}, PROT = {exec_2026: 'Executado 2026', exec_2025: 'Executado 2025', em_execucao: 'Em execução', pendentes: 'Pendente'};
 const ORDEM = ['exec_2026', 'exec_2025', 'em_execucao', 'pendentes'], MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 export function podas({map, le, E, balao, links, avisa, nf, int, pinta, painel}) {
@@ -32,7 +32,7 @@ export function podas({map, le, E, balao, links, avisa, nf, int, pinta, painel})
   // TEEP dos lotes de 2026: entregues, pendentes (90% ou mais executado e sem TEEP) e aderência, por regional
   function teep() {
     const T = P.teep, ad = x => x.total ? pct(x.entregues / x.total) : '—', lin = (n, x) => `<tr><td>${n}</td><td>${int(x.total)}</td><td>${int(x.entregues)}</td><td>${int(x.pendentes)}</td><td>${ad(x)}</td></tr>`;
-    return `<h2>TEEP <span>lotes de poda de 2026</span></h2><div class="kmt"><b>${ad(T.geral)}</b><span>de aderência: ${int(T.geral.entregues)} TEEP entregues em ${int(T.geral.total)} lotes</span></div><table><tr><th>Regional</th><th>Lotes</th><th>Entregues</th><th>Pendentes, 90% ou mais</th><th>Aderência</th></tr>${Object.entries(T.por_regional).map(([r, x]) => lin(r, x)).join('')}${lin('Total', T.geral)}</table>${T.novos ? `<p class="mud">${int(T.novos)} lotes de poda de 2026 ainda não estão na planilha de acompanhamento.</p>` : ''}<button class="mais" data-podas-xls="1">Baixar os lotes em Excel</button>`;
+    return `<h2>TEEP <span>lotes de poda de 2026</span></h2><div class="kmt"><b>${ad(T.geral)}</b><span>de aderência: ${int(T.geral.entregues)} TEEP entregues em ${int(T.geral.total)} lotes</span></div><table><tr><th>Regional</th><th>Lotes</th><th>Entregues</th><th>Pendentes, acima de 89%</th><th>Aderência</th></tr>${Object.entries(T.por_regional).map(([r, x]) => lin(r, x)).join('')}${lin('Total', T.geral)}</table>${T.novos ? `<p class="mud">${int(T.novos)} lotes de poda de 2026 ainda não estão na planilha de acompanhamento.</p>` : ''}<button class="mais" data-podas-xls="1">Baixar os lotes em Excel</button>`;
   }
   function bloco(cidade, al) {
     if (!pega()) return '<h2>Podas</h2><p>Carregando…</p>'; const L = al ? P.areas.filter(a => a.als.includes(al)) : areasDe(cidade && P.areas.some(a => a.c === cidade) ? cidade : null); if (al && !L.length) return '';
@@ -51,6 +51,6 @@ export function podas({map, le, E, balao, links, avisa, nf, int, pinta, painel})
     const q = map.queryRenderedFeatures(e.point, {layers: ['pdA']})[0]; if (!q) return false; ficha(P.areas[q.id], e.lngLat.lng, e.lngLat.lat); return true;
   }
   document.addEventListener('click', async e => { if (!e.target.closest || !e.target.closest('[data-podas-xls]') || !P) return; avisa('Montando o Excel', 2e4);
-    baixa(await planilha([{nome: 'Lotes de poda', cols: [['Localidade', 't', 22], ['Regional', 't', 10], ['Lote', 't', 9], ['Descrição', 't', 44], ['Equipe', 't', 13], ['Data de criação', 'd', 15], ['Data de execução', 'd', 16], ['TEEP', 't', 7], ['Qtd OS', 'n', 8], ['Executadas', 'n', 11], ['% executado', 'k', 12], ['Entrega ao COCM', 't', 15], ['Na planilha de acompanhamento', 't', 28]], linhas: P.lotes.map(x => [x.loc, x.reg, x.lote, x.tit, x.eq, x.cri, x.fim, x.teep ? 'SIM' : 'NÃO', x.q, x.ex, x.pct * 100, dt(x.ent), x.acomp ? 'Sim' : 'Não'])}]), 'ARGOS - Lotes de poda e TEEP.xlsx'); avisa(`Excel pronto: ${int(P.lotes.length)} lotes`); });
+    baixa(await planilha([{nome: 'Lotes de poda', cols: [['Localidade', 't', 22], ['Regional', 't', 10], ['Lote', 't', 9], ['Descrição', 't', 44], ['Equipe', 't', 13], ['Data de criação', 'd', 15], ['Data de execução', 'd', 16], ['TEEP', 't', 7], ['Qtd OS', 'n', 8], ['Executadas', 'n', 11], ['% executado', 'k', 12], ['Entrega ao COCM', 't', 15], ['Na planilha de acompanhamento', 't', 28], ['Com OS na OS_STATUS', 't', 20]], linhas: P.lotes.map(x => [x.loc, x.reg, x.lote, x.tit, x.eq, x.cri, x.fim, x.teep ? 'SIM' : 'NÃO', x.q, x.ex, x.pct * 100, dt(x.ent), x.acomp ? 'Sim' : 'Não', x.sem_os ? 'Não' : 'Sim'])}]), 'ARGOS - Lotes de poda e TEEP.xlsx'); avisa(`Excel pronto: ${int(P.lotes.length)} lotes`); });
   return {pega, pronta: () => !!P, desenha, legenda, bloco, clica, cidade: c => !!(P && P.areas.some(a => a.c === c))};
 }

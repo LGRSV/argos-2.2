@@ -1,9 +1,9 @@
 // Gaveta de dados: tudo que está no recorte vira linha do tempo, tabela, Excel e KMZ. O recorte é o que estiver escolhido no mapa.
-import {planilha, baixa, zip} from './xlsx.js?v=12221635';
-import {COR, ANO} from './etiquetas.js?v=12221635';
-import {comum} from './rede.js?v=12221635';
-import {emParte, naParte, datasDe, vence, conta} from './selecao.js?v=12221635';
-import {CP, CR} from './prioridade.js?v=12221635';
+import {planilha, baixa, zip} from './xlsx.js?v=12221644';
+import {COR, ANO} from './etiquetas.js?v=12221644';
+import {comum} from './rede.js?v=12221644';
+import {emParte, naParte, datasDe, vence, conta} from './selecao.js?v=12221644';
+import {CP, CR} from './prioridade.js?v=12221644';
 const $ = i => document.getElementById(i), NF = [0, 1, 2, 3].map(c => new Intl.NumberFormat('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c})), nf = (x, c = 0) => NF[c].format(x), sa = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), d8 = n => n ? `${String(n % 100).padStart(2, '0')}/${String(Math.floor(n / 100) % 100).padStart(2, '0')}/${Math.floor(n / 1e4)}` : '', MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], ym = d => Math.floor(d / 100), mes = y => MS[y % 100 - 1] + '/' + Math.floor(y / 100), sz = s => String(s || '').replace(/^0+(?=\d)/, '');
 const DEP = {D: 'DCMD', O: 'DEOP', S: 'DMSL'}, SG = {V: 'Vencida', P: 'No prazo', F: 'Feita fora do prazo', E: 'Feita no prazo', S: 'Feita, sem prazo na base'}, TIPO = {RL: 'Religador 79', RO: 'Religador', FU: 'Fusível', FR: 'Fusível religador', CF: 'Chave faca', CT: 'Chave tripolar', IS: 'Interruptora', TR: 'Transformador', RG: 'Regulador', BC: 'Banco de capacitor', RT: 'Reator', Un: 'Chave'}, FASE = {3: 'Trifásico', 2: 'Bifásico', 1: 'Monofásico', 0: ''};
 const eq = o => o.split(' ')[0], soma = (o, f = () => true) => Object.entries(o).reduce((a, [k, v]) => a + (f(k) ? v : 0), 0)
