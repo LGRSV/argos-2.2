@@ -1,5 +1,5 @@
 // Prioridade da limpeza. Os valores crus de cada trecho vêm de prioridade.json (gera/prioridade.py); aqui entram os pesos e os cortes P1 a P4, que a pessoa pode mudar neste navegador.
-import {vence} from './selecao.js?v=12221237';
+import {vence} from './selecao.js?v=12221501';
 export const CP = {1: ['P1', '#ef4444'], 2: ['P2', '#fb923c'], 3: ['P3', '#facc15'], 4: ['P4', '#22c55e'], a: ['Já tem OS aberta', '#38bdf8'], l: ['Limpo há pouco', '#c4b5fd'], n: ['Sem NAE em 12 meses', '#8b979e']};
 export const CR = [['nae', 'NAE', 8], ['dec', 'DEC no conjunto', 9], ['fec', 'FEC no conjunto', 10], ['img', 'Lente de imagem', 11], ['ma', 'Lente de meio ambiente', 12]];
 const PADRAO = {nae: 30, dec: 30, fec: 20, img: 10, ma: 10, cli: 0, p1: 3, p2: 1.2, p3: .6}, KS = Object.keys(CP);

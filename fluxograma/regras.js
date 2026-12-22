@@ -28,7 +28,7 @@ cri: {n: 'Crítica', f: 'É a base dos desligamentos: cada vez que faltou energi
 
 out: {n: 'Outras bases', f: 'Informações que entram por cima da rede. Cada uma tem a sua data.', s: [
   ['p', 'Queimadas', 'Focos de calor vistos por satélite, atualizados ao longo do dia, com a distância até a rede.', 'foco perto do vão → aviso no trecho'],
-  ['p', 'Podas urbanas', 'Situação de cada quadra em Palmas, Araguaína e Gurupi. Continua na página do ARGOS 2.0, com atalho no menu.', 'OS de poda + quadra'],
+  ['p', 'Podas urbanas', 'Situação de cada área da programação e de cada quadra em Palmas, Araguaína e Gurupi, e o TEEP de cada lote, pela mesma OS_STATUS do mapa.', 'OS de poda + área + quadra + lote'],
   ['p', 'Solicitações do app', 'Pedidos de limpeza feitos no aplicativo, do ativo inicial ao final. Aparecem com a Faixa ou a Prioridade ligada. O texto livre não é publicado, porque às vezes cita cliente.', 'mesmo caminho da OS na rede'],
   ['p', 'VERA', 'Vegetação já mapeada em cada cidade. Continua na página do ARGOS 2.0, com atalho no menu.', 'km mapeado por classe'],
   ['p', 'Clientes', 'Quantidade de unidades consumidoras ligadas em cada trafo. Sem nome nem cadastro.', 'soma por trafo → trecho']],

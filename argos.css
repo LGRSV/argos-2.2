@@ -84,3 +84,4 @@ body:has(#busca:not([hidden])) #esq{z-index:6}
 .dvl td{font-size:13.5px;padding:3px 8px}.dv{display:inline-block;width:30px;height:0;margin-right:10px;vertical-align:middle;border-top:2px solid #fff;filter:drop-shadow(0 0 1.5px #000)}.dv.e{border-top-width:4px}.dv.r{border-top-width:3px}.dv.p{border-top:2.5px dashed #fff}.dv.m{border-top:1.5px dashed #fff}
 .q.tr{width:30px!important;height:8px!important;border-radius:2px!important;vertical-align:1px!important;border:0!important}
 .seg.tres button{padding:0 8px;font-size:13.5px;white-space:nowrap}
+.pdh{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--mu,#9aa6ad)}.pdt{border-collapse:collapse;font:12.5px var(--fm,monospace)}.pdt th,.pdt td{padding:2px 5px;text-align:right}.pdt td:first-child,.pdt th:first-child{text-align:left}.pdos{margin:8px 0 0;padding-left:16px;font-size:13px}
