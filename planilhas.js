@@ -1,6 +1,6 @@
 // Planilhas prontas do estado: vencimento da limpeza dos T1 e T2 e a taxa de cobertura do T1 de faixa. Os números são os da tela.
-import {planilha, baixa} from './xlsx.js?v=12221225';
-import {datasDe, vence} from './selecao.js?v=12221225';
+import {planilha, baixa} from './xlsx.js?v=12221237';
+import {datasDe, vence} from './selecao.js?v=12221237';
 const n8 = s => s ? +s.replace(/-/g, '') : 0, SIT = {feita: 'EXECUTADA', criada: 'CRIADA', pendente: 'A REPROGRAMAR', 'outra equipe': 'EXECUTADA'};
 async function todos(AL, le, avisa) { const L = [...AL.values()], o = []; let i = 0, n = 0; await Promise.all(Array.from({length: 10}, async () => { while (i < L.length) { const A = L[i++], d = await le(`al/${A.cod}.json`); o.push([A, d]); if (++n % 40 === 0) avisa(`Lendo ${n} de ${L.length} alimentadores`, 8000); } })); return o.sort((a, b) => a[0].polo.localeCompare(b[0].polo) || a[0].cod.localeCompare(b[0].cod)); }
 export async function vencimento({AL, le, avisa, prazo, ano}) {

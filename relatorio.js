@@ -1,11 +1,11 @@
 // Relatório de manutenção e relatório de faixa do trecho escolhido, no papel timbrado: PDF, Word e Excel.
 // O PDF e o Word saem da mesma lista de blocos (título, linha, seção, frase, mapa, legenda, tabela e gráfico): dizem sempre a mesma coisa.
 // sel chega como em contrato_sel.md, e cada trecho traz as datas (lim) e o estado da faixa (z, sit) pela regra da gaveta. As OS de faixa e de inspeção trazem linhas (o desenho delas dentro do escolhido) e kmAqui; as de faixa, também v = [[vão, metros]].
-import {planilha, zip, baixa} from './xlsx.js?v=12221225';
-import {ANO} from './etiquetas.js?v=12221225';
-import {metros} from './rede.js?v=12221225';
-import {utm} from './croqui.js?v=12221225';
-import {conta as pesa, datasDe} from './selecao.js?v=12221225';
+import {planilha, zip, baixa} from './xlsx.js?v=12221237';
+import {ANO} from './etiquetas.js?v=12221237';
+import {metros} from './rede.js?v=12221237';
+import {utm} from './croqui.js?v=12221237';
+import {conta as pesa, datasDe} from './selecao.js?v=12221237';
 const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'], DEPS = ['DCMD', 'DEOP', 'DMSL'];
 const nf = (x, c = 0) => (+(+x || 0).toFixed(6)).toLocaleString('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c}), km = m => nf(m / 1000, 2), dist = m => m < 950 ? nf(m) + ' m' : km(m) + ' km', d8 = n => n ? `${String(n % 100).padStart(2, '0')}/${String(Math.floor(n / 100) % 100).padStart(2, '0')}/${Math.floor(n / 1e4)}` : '–', ano = d => Math.floor(d / 1e4), ym = d => Math.floor(d / 100), soma = (L, f = x => x) => L.reduce((a, x) => a + f(x), 0);
 const ix = y => Math.floor(y / 100) * 12 + y % 100 - 1, iy = i => Math.floor(i / 12) * 100 + i % 12 + 1, serie = (a, z) => Array.from({length: Math.max(0, z - a + 1)}, (_, i) => a + i), hoje = () => { const d = new Date(); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); };
@@ -212,7 +212,7 @@ async function fazPdf(S, R, completo) {
 }
 // ---------------------------------------------------------------- Word: os mesmos blocos no papel timbrado de verdade, tudo editável; mapas e gráficos entram como imagem
 async function fazWord(S, R, completo) {
-  const B = ajusta(blocos(S, R, completo), S), [{default: modelo}, ft] = await Promise.all([import('./relatorio-modelo.js?v=12221225'), fotos(B, S)]), figs = [], corpo = [];
+  const B = ajusta(blocos(S, R, completo), S), [{default: modelo}, ft] = await Promise.all([import('./relatorio-modelo.js?v=12221237'), fotos(B, S)]), figs = [], corpo = [];
   const r = (t, {b, cor, tam} = {}) => `<w:r>${b || cor || tam ? `<w:rPr>${b ? '<w:b/>' : ''}${cor ? `<w:color w:val="${cor.slice(1).toUpperCase()}"/>` : ''}${tam ? `<w:sz w:val="${tam * 2}"/>` : ''}</w:rPr>` : ''}<w:t xml:space="preserve">${X(t)}</w:t></w:r>`, p = (est, dentro, {junto, al} = {}) => `<w:p><w:pPr><w:pStyle w:val="${est}"/>${junto ? '<w:keepNext/>' : ''}${al ? `<w:jc w:val="${al}"/>` : ''}</w:pPr>${dentro}</w:p>`, tw = x => Math.round(x * 20);
   const figura = async (b, junto) => {
     const t = Tela(CW, b.h), m = b.k === 'mapa', i = figs.length + 1, tam = `cx="${Math.round(CW * 12700)}" cy="${Math.round(b.h * 12700)}"`; if (m) mapa(t, 0, 0, b.h, ft[b.h], S, b.V); else barras(t, 0, 0, b.h, b); figs.push([`word/media/figura${i}.${m ? 'jpg' : 'png'}`, await t.bytes(m ? 'image/jpeg' : 'image/png')]);

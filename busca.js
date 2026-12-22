@@ -1,7 +1,7 @@
 // Busca do olho: entende o que foi digitado ou colado, uma coisa ou uma lista, e mostra no mapa que já está aberto, sem zoom e sem trocar de alimentador.
 // Acha ativo, poste, UC, OS, SS, alimentador, subestação, município, polo, regional e coordenada em qualquer formato.
-import {coordenada, llUtm, municipios} from './coord.js?v=12221225';
-import {planilha, baixa} from './xlsx.js?v=12221225';
+import {coordenada, llUtm, municipios} from './coord.js?v=12221237';
+import {planilha, baixa} from './xlsx.js?v=12221237';
 const sa = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), so = s => s.replace(/[^A-Z0-9]/g, ''), p6 = n => String(n).padStart(6, '0');
 const RL = ['RL', 'RO'], KS = {RELIGADOR: RL, RL, RD: RL, DISJUNTOR: ['DJ'], DJ: ['DJ'], TRAFO: ['TR'], TRANSFORMADOR: ['TR'], FUSIVEL: ['FU', 'FR'], FACA: ['CF'], CHAVE: null, ATIVO: null, REGULADOR: null, CAPACITOR: null};
 const SIT = {E: 'executada', C: 'criada', A: 'a reprogramar', R: 'reprogramada', D: 'despachada', P: 'programada'}, SITS = {E: 'atendida', C: 'pendente', D: 'repassada'};
