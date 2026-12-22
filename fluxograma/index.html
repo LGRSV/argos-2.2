@@ -45,7 +45,7 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(1080px,100vw);height:100dv
 <h2>Onde a faixa e a NAE se encontram</h2><div class="os en" id="en"></div>
 <h2>O que você quer mudar?</h2><div class="q" id="q"></div>
 <h2>Caminho de toda mudança</h2><div class="mud" id="m"></div>
-</main><dialog id="dg" aria-labelledby="dt"><div id="dc"></div></dialog><script src="regras.js?v=12221024"></script><script>
+</main><dialog id="dg" aria-labelledby="dt"><div id="dc"></div></dialog><script src="regras.js?v=12221107"></script><script>
 const f = document.getElementById('f'), diz = document.getElementById('diz'), NS = 'http://www.w3.org/2000/svg';
 f.innerHTML = '<svg></svg>' + COL.map((t, i) => `<h3 style="grid-area:1/${i + 1}">${t}</h3>` + Object.entries(C).filter(([, c]) => c[0] === i).map(([k, c]) => `<button class="cx ${c[5] || ''}" id="${k}" style="grid-area:${c[1] + 1}/${i + 1}/span ${c[6] || 1}"><b>${c[2]}</b><span>${c[3]}</span><em>Ver passo a passo</em></button>`).join('')).join('');
 const abaixo = k => { const r = new Set(), p = [k]; while (p.length) { const x = p.pop(); for (const y in C) if (C[y][4].includes(x) && !r.has(y)) { r.add(y); p.push(y); } } return r; };
