@@ -1,11 +1,11 @@
 // Ctrl+M: escolher o que limpar ou relatar, direto no mapa.
 // Clicar pega o trecho inteiro. Clicar de novo numa parte tira só ela. Ponto a ponto marca o caminho pelo fio entre dois cliques.
-import {indice, postes} from './busca.js?v=12221151';
-import {municipios} from './coord.js?v=12221151';
-import {soma, tira, comum, tem} from './rede.js?v=12221151';
-import {descreve, kmzDe, naParte} from './selecao.js?v=12221151';
-import {baixa} from './xlsx.js?v=12221151';
-import {COR} from './etiquetas.js?v=12221151';
+import {indice, postes} from './busca.js?v=12221225';
+import {municipios} from './coord.js?v=12221225';
+import {soma, tira, comum, tem} from './rede.js?v=12221225';
+import {descreve, kmzDe, naParte} from './selecao.js?v=12221225';
+import {baixa} from './xlsx.js?v=12221225';
+import {COR} from './etiquetas.js?v=12221225';
 const $ = i => document.getElementById(i), nf = (x, c = 0) => x.toLocaleString('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c}), km = m => m < 950 ? nf(m) + ' m' : nf(m / 1000, 2) + ' km', d8 = n => n ? `${String(n % 100).padStart(2, '0')}/${String(Math.floor(n / 100) % 100).padStart(2, '0')}/${Math.floor(n / 1e4)}` : '', VZ = new Map();
 const FERR = {trecho: ['Trecho', 'Clique num trecho para escolher inteiro. Clique de novo numa parte dele para tirar só ela.', 'T'], ponto: ['Ponto a ponto', 'Clique no começo e depois no fim, ou digite os dois ativos. O caminho segue o fio.', 'S'], ativo: ['Do ativo ao fim', 'Clique num ativo ou num ponto: escolhe dali até o fim do trecho.', 'A'], leve: ['Leve', 'Clique no começo e no fim do que é limpeza leve.', 'L'], pesada: ['Pesada', 'Clique no começo e no fim do que é limpeza pesada.', 'P'], tira: ['Tirar', 'Clique no começo e no fim do pedaço que quer tirar.', 'B']};
 const CL = {leve: '#22d3ee', pesada: '#f97316'}, CH = 'argos21-faixas', CH20 = 'argos-faixas-salvas';
@@ -102,7 +102,7 @@ export function escolha({E, AL, SV, R: RS, map, le, redeDe, avisa, folga, abre, 
   async function gera(k) { const s = S(); if (!s) return avisa('Escolha um trecho primeiro');
     if (k === 'os') { try { await navigator.clipboard.writeText(s.texto); avisa('Copiado: ' + s.texto, 9000); } catch { avisa(s.texto, 15000); } return; }
     if (k === 'xls') return GV.daEscolha(X, s); if (k === 'kmz') { baixa(await kmzDe(s), `ARGOS - ${s.al} - ${km(s.ext)}.kmz`.replace(',', '.')); return avisa('KMZ pronto'); }
-    try { const M = await (k === 'croqui' ? import('./croqui.js?v=12221151') : import('./relatorio.js?v=12221151')); if (document.querySelector('dialog[open]')) return;      // clique duplo não abre duas janelas
+    try { const M = await (k === 'croqui' ? import('./croqui.js?v=12221225') : import('./relatorio.js?v=12221225')); if (document.querySelector('dialog[open]')) return;      // clique duplo não abre duas janelas
       if (k === 'croqui') M.abreCroqui(s, {avisa, entre}); else M.abreRelatorio(k === 'manut' ? 'manutencao' : 'faixa', s, dados(), {avisa}); } catch (e) { console.warn(e); avisa('Não consegui abrir. Confira a internet e tente de novo.'); } }
   $('exb').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) { X.ferr = b.dataset.f; X.ini = null; tudo(); } else if (b.dataset.a === 'sai') sai(); else if (b.dataset.a === 'limpa') { X.ini = null; X.aberta = null; if (X.rec.size) poe(VZ, VZ, VZ); tudo(); } else desfaz(); };
   $('exl').onclick = e => { const b = e.target.closest('button'); if (!b) return; const q = b.dataset; if (q.g) return gera(q.g); if (q.x) { poe(tira(X.rec, X.R.inteiro(X.R.trecho(+q.x)))); return tudo(); } if (q.t) { const bb = X.R.linhas(comum(X.rec, X.R.inteiro(X.R.trecho(+q.t)))).flat(), x = bb.map(p => p[0]), y = bb.map(p => p[1]); return map.fitBounds([[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], {padding: folga(), animate: false, maxZoom: 15.5}); } if (q.abre) return reabre(q.abre); if (q.apaga) { localStorage.setItem(CH, JSON.stringify(ls(CH).filter(f => f.id !== q.apaga))); if (X.aberta === q.apaga) X.aberta = null; return lado(); }
