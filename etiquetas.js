@@ -31,10 +31,12 @@ const D = {
 };
 // símbolos fixos dos ativos: quadrado = chave, triângulo = trafo
 const quad = (cor, t, tc = '#fff', borda = '#fff', w = 24, h = 20, trac = '') => tela(w, h, x => { caixa(x, 1.5, 1.5, w - 3, h - 3, 4, cor, borda); if (trac) { x.save(); x.strokeStyle = trac; x.lineWidth = 1.3; x.setLineDash([2.6, 2]); x.strokeRect(4.2, 4.2, w - 8.4, h - 8.4); x.restore(); } texto(x, t, w / 2, h / 2 + .8, `700 ${h > 20 ? 13 : 11}px ${S}`, tc, 'center'); });
+// subestação: estrelinha branca, pequena no mapa
+const estrela = w => tela(w, w, x => { const c = w / 2, R = w / 2 - 2, r = R * .45; x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; x.lineTo(c + q * Math.cos(a), c + q * Math.sin(a) + .6); } x.closePath(); x.save(); x.shadowColor = '#000c'; x.shadowBlur = 3; x.fillStyle = '#fff'; x.fill(); x.restore(); x.strokeStyle = '#0b0e10'; x.lineWidth = 1.5; x.stroke(); });
 const tri = cor => tela(20, 19, x => { x.fillStyle = cor; x.strokeStyle = '#fff'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(10, 2); x.lineTo(18.4, 17); x.lineTo(1.6, 17); x.closePath(); x.fill(); x.stroke(); });
 export function liga(map) {
   const po = (n, i) => map.addImage(n, i, {pixelRatio: Q});
-  po('SE', quad('#fff', 'SE', '#111', '#111', 26)); po('DJ', quad('#fff', 'DJ', '#111', '#111', 26)); po('RL', quad('#1e3a8a', '79', '#fff', '#fff', 31, 25));      // o único que abre T2: maior que os outros
+  po('SE', estrela(24)); po('DJ', quad('#fff', 'DJ', '#111', '#111', 26)); po('RL', quad('#1e3a8a', '79', '#fff', '#fff', 31, 25));      // o único que abre T2: maior que os outros
   po('RO', quad('#7c2d12', 'RL', '#fff', '#fff', 26)); po('TR', tri('#16a34a')); po('TRp', tri('#3b82f6'));
   for (const k of ['FU', 'FR', 'IS', 'Un']) po(k, quad('#7fe7ff', k, '#08262e', PT)); for (const k of ['CF', 'CT']) po(k, quad('#7fe7ff', k, '#08262e', PT, 31, 22, '#08262e'));      // de manobra: tracejado por dentro
   for (const k of ['RG', 'BC', 'RT']) po(k, quad('#fde68a', k, '#3b2a00', PT, 26)); for (const k of ['RL', 'RO', 'FU', 'FR', 'CF', 'CT', 'IS', 'Un']) po(k + 'x', quad('#e040fb', k === 'RO' ? 'RL' : k, '#fff', PT, 31, 22, '#fff'));

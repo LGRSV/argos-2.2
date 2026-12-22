@@ -1,8 +1,8 @@
 // Croqui de limpeza de faixa no modelo da Energisa: a janela para conferir, as duas figuras e o Excel pronto.
 // Leve é Expedita (13602, célula X26) e Pesada é Convencional (92072, célula X23). Com as duas, o croqui é Convencional e os m² saem só da pesada.
-import {metros} from './rede.js?v=12221107';
-import {textoOS} from './selecao.js?v=12221107';
-import {zip, baixa} from './xlsx.js?v=12221107';
+import {metros} from './rede.js?v=12221127';
+import {textoOS} from './selecao.js?v=12221127';
+import {zip, baixa} from './xlsx.js?v=12221127';
 const CL = {leve: '#22d3ee', pesada: '#f97316', resto: '#fff'}, PT = '#0b0e10', GR = Math.PI / 180, nf = (x, c = 0) => x.toLocaleString('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c}), r3 = x => Math.round(x * 1000) / 1000;
 const X = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
 // lugares no modelo, em pontos [x, y, largura, altura]: satélite, esquema e as etiquetas de cima (c) e de baixo (b)
@@ -35,7 +35,7 @@ function confere(sel, q) {
 }
 // km de carro da base do polo até o começo; sem rota, linha reta x 1,35
 async function desloca(p, mun, polo) {
-  const {BASES} = await import('./polo-rota.js?v=12221107'), b = Object.values(BASES).find(b => b.mun.includes(mun)) || BASES[polo];
+  const {BASES} = await import('./polo-rota.js?v=12221127'), b = Object.values(BASES).find(b => b.mun.includes(mun)) || BASES[polo];
   try { const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${b.lo},${b.la};${p.lo},${p.la}?overview=false`, {signal: AbortSignal.timeout(8000)}).then(r => r.json()); return {km: Math.round(r.routes[0].distance / 1000)}; }
   catch { return {km: Math.round(metros([b.la, b.lo], [p.la, p.lo]) * 1.35 / 1000), estimado: true}; }
 }
@@ -114,7 +114,7 @@ const formula = t => REFS.reduce((f, [de, ref]) => f.replace(de, () => `"&${ref}
 export async function montaCroqui(sel, campos = {}) {
   const c = confere(sel, campos), avisos = c.aviso ? [c.aviso] : [], conv = c.pesada > 0, km = r3(c.leve + c.pesada); let d = campos.desloc;
   if (d == null || d === '') { const r = await desloca(c.ini, c.mun, sel.polo); d = r.km; if (r.estimado) avisos.push(`A rota de carro não respondeu: o deslocamento de ${d} km é estimativa, em linha reta x 1,35`); } d = Math.max(0, +d) || 0;
-  const [{default: modelo}, s, e] = await Promise.all([import('./croqui-modelo.js?v=12221107'), figura(sel, c, SAT), figura(sel, c, ESQ)]); if (!s.ok) avisos.push('A foto de satélite não carregou: a figura foi sem ela');
+  const [{default: modelo}, s, e] = await Promise.all([import('./croqui-modelo.js?v=12221127'), figura(sel, c, SAT), figura(sel, c, ESQ)]); if (!s.ok) avisos.push('A foto de satélite não carregou: a figura foi sem ela');
   const a = utm(c.ini.la, c.ini.lo), b = utm(c.fim.la, c.fim.lo, a.z), Y2 = `ATIVO INICIAL: ${c.nIni}\nLONGITUDE:  ${a.e}\nLATITUDE: ${a.n}`, Y3 = `ATIVO FINAL: ${c.nFim}\nLONGITUDE:  ${b.e}\nLATITUDE: ${b.n}`;
   // etiquetas do satélite: a ponta mais alta na figura fica na caixa de cima, para as linhas não se cruzarem. mira: onde a linha acaba, em partes da caixa
   const E = [[s.pi, '$Y$2', Y2], [s.pf, '$Y$3', Y3]]; if (s.pi[1] > s.pf[1]) E.reverse(); const [[pc, cRef, cTxt], [pb, bRef, bTxt]] = E;

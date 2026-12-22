@@ -80,3 +80,6 @@ body:has(#busca:not([hidden])) #esq{z-index:6}
 @media(pointer:coarse){#legenda .mes button,#legenda .dep button,#legenda .seg button,#legenda td button{min-height:40px}}
 .quadro #esq,.quadro #dir,.quadro #painel,.quadro #aba,.quadro #baixo,.quadro #legenda,.quadro #gv,.quadro #fundo,.quadro #tudo,.quadro #cheia{display:none!important}.quadro #canto,.quadro.com #canto{right:10px;bottom:10px}
 .dois a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--ac);border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600;padding:0 10px;text-align:center}#cfg .dois{position:sticky;bottom:-20px;background:#12171a;margin:18px -20px -20px;padding:12px 20px 20px;border-top:1px solid var(--ln)}
+
+.dvl td{font-size:13.5px;padding:3px 8px}.dv{display:inline-block;width:30px;height:0;margin-right:10px;vertical-align:middle;border-top:2px solid #fff;filter:drop-shadow(0 0 1.5px #000)}.dv.e{border-top-width:4px}.dv.r{border-top-width:3px}.dv.p{border-top:2.5px dashed #fff}.dv.m{border-top:1.5px dashed #fff}
+.q.tr{width:30px!important;height:8px!important;border-radius:2px!important;vertical-align:1px!important;border:0!important}
