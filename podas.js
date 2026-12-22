@@ -1,6 +1,6 @@
 // Camada Podas: a programação de poda (áreas do mapa do Thaynan) pintada pelo que as OS de poda da OS_STATUS dizem, as divisas de quadra,
 // as OS de poda em aberto e o TEEP dos lotes de 2026. Tudo refeito junto com o resto do mapa (gera/podas.py).
-import {planilha, baixa} from './xlsx.js?v=12221644';
+import {planilha, baixa} from './xlsx.js?v=12221654';
 export const PCOR = {exec_2026: '#22c55e', exec_2025: '#facc15', em_execucao: '#fb923c', pendentes: '#60a5fa'}, PROT = {exec_2026: 'Executado 2026', exec_2025: 'Executado 2025', em_execucao: 'Em execução', pendentes: 'Pendente'};
 const ORDEM = ['exec_2026', 'exec_2025', 'em_execucao', 'pendentes'], MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 export function podas({map, le, E, balao, links, avisa, nf, int, pinta, painel}) {
@@ -31,7 +31,7 @@ export function podas({map, le, E, balao, links, avisa, nf, int, pinta, painel})
   }
   // TEEP dos lotes de 2026: entregues, pendentes (90% ou mais executado e sem TEEP) e aderência, por regional
   function teep() {
-    const T = P.teep, ad = x => x.total ? pct(x.entregues / x.total) : '—', lin = (n, x) => `<tr><td>${n}</td><td>${int(x.total)}</td><td>${int(x.entregues)}</td><td>${int(x.pendentes)}</td><td>${ad(x)}</td></tr>`;
+    const T = P.teep, ad = x => x.total ? nf(x.entregues / x.total * 100, 1) + '%' : '—', lin = (n, x) => `<tr><td>${n}</td><td>${int(x.total)}</td><td>${int(x.entregues)}</td><td>${int(x.pendentes)}</td><td>${ad(x)}</td></tr>`;
     return `<h2>TEEP <span>lotes de poda de 2026</span></h2><div class="kmt"><b>${ad(T.geral)}</b><span>de aderência: ${int(T.geral.entregues)} TEEP entregues em ${int(T.geral.total)} lotes</span></div><table><tr><th>Regional</th><th>Lotes</th><th>Entregues</th><th>Pendentes, acima de 89%</th><th>Aderência</th></tr>${Object.entries(T.por_regional).map(([r, x]) => lin(r, x)).join('')}${lin('Total', T.geral)}</table>${T.novos ? `<p class="mud">${int(T.novos)} lotes de poda de 2026 ainda não estão na planilha de acompanhamento.</p>` : ''}<button class="mais" data-podas-xls="1">Baixar os lotes em Excel</button>`;
   }
   function bloco(cidade, al) {
