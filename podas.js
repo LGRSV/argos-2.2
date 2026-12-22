@@ -1,6 +1,6 @@
 // Camada Podas: a programação de poda (áreas do mapa do Thaynan) pintada pelo que as OS de poda da OS_STATUS dizem, as divisas de quadra,
 // as OS de poda em aberto e o TEEP dos lotes de 2026. Tudo refeito junto com o resto do mapa (gera/podas.py).
-import {planilha, baixa} from './xlsx.js?v=12221501';
+import {planilha, baixa} from './xlsx.js?v=12221635';
 export const PCOR = {exec_2026: '#22c55e', exec_2025: '#facc15', em_execucao: '#fb923c', pendentes: '#60a5fa'}, PROT = {exec_2026: 'Executado 2026', exec_2025: 'Executado 2025', em_execucao: 'Em execução', pendentes: 'Pendente'};
 const ORDEM = ['exec_2026', 'exec_2025', 'em_execucao', 'pendentes'], MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 export function podas({map, le, E, balao, links, avisa, nf, int, pinta, painel}) {

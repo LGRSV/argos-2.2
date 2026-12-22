@@ -14,7 +14,7 @@ label{display:block;font-weight:600;margin:12px 0 0}input,textarea,select{font:i
 </style></head><body><div id="q"><div id="w"><svg></svg></div></div>
 <header><a href="./">Fluxograma</a><span class="so"><button data-a="nova">Nova caixa</button><button data-a="des">Desfazer</button><button data-a="ref">Refazer</button><button data-a="mudou" class="ac">O que mudou</button></span></header>
 <div id="z"><button data-a="menos" aria-label="Afastar">−</button><button data-a="mais" aria-label="Aproximar">+</button><button data-a="tudo">Ver tudo</button></div><aside hidden></aside><div id="av" role="status"></div>
-<script src="regras.js?v=12221501"></script><script>
+<script src="regras.js?v=12221635"></script><script>
 // Quadro do fluxograma. O que está publicado vem de regras.js; o que o dono muda fica só no navegador dele, como lista de mudanças por cima do publicado, até ele mandar para virar regra de verdade.
 const $ = s => document.querySelector(s), W = 290, CH = 'argos21_quadro', NS = 'http://www.w3.org/2000/svg', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 if (location.hash === '#editar') { localStorage.setItem(CH + '_dono', '1'); history.replaceState(null, '', location.pathname); } const DONO = localStorage.getItem(CH + '_dono') === '1'; document.body.classList.toggle('ed', DONO);

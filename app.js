@@ -1,15 +1,15 @@
 // ARGOS 2.2 - um mapa só. O estado fica em E; tudo que aparece na tela sai de pinta(), painel() e legenda().
-import {liga} from './pmtiles.js?v=12221501';
-import {liga as etiquetas, COR, ANO} from './etiquetas.js?v=12221501';
-import {gaveta} from './gaveta.js?v=12221501';
-import {rede} from './rede.js?v=12221501';
-import {escolha} from './escolha.js?v=12221501';
-import {busca} from './busca.js?v=12221501';
-import {emParte, naParte, datasDe, vence, conta} from './selecao.js?v=12221501';
-import {prioridade, CP} from './prioridade.js?v=12221501';
-import {extras} from './extras.js?v=12221501';
-import {vera} from './vera.js?v=12221501';
-import {podas} from './podas.js?v=12221501';
+import {liga} from './pmtiles.js?v=12221635';
+import {liga as etiquetas, COR, ANO} from './etiquetas.js?v=12221635';
+import {gaveta} from './gaveta.js?v=12221635';
+import {rede} from './rede.js?v=12221635';
+import {escolha} from './escolha.js?v=12221635';
+import {busca} from './busca.js?v=12221635';
+import {emParte, naParte, datasDe, vence, conta} from './selecao.js?v=12221635';
+import {prioridade, CP} from './prioridade.js?v=12221635';
+import {extras} from './extras.js?v=12221635';
+import {vera} from './vera.js?v=12221635';
+import {podas} from './podas.js?v=12221635';
 const $ = i => document.getElementById(i), D = 'dados/', V = await fetch(D + 'versao.json', {cache: 'no-store'}).then(r => r.json()).then(j => '?v=' + j.v).catch(() => '');
 const J = {}, baixa_ = (u, n = 3) => fetch(D + u + V).catch(e => n ? new Promise(r => setTimeout(r, 1600 / n)).then(() => baixa_(u, n - 1)) : Promise.reject(e));      // internet que falha: tenta de novo antes de desistir
 const le = u => J[u] ||= baixa_(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }).catch(e => { delete J[u]; throw e; });
@@ -292,9 +292,9 @@ $('fundo').onclick = e => { const b = e.target.closest('button'); if (b) { E.fun
 $('mf').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k === 'div') return $('divisas').click(); E.fundo = b.dataset.k; guarda('fundo', E.fundo); pinta(); };
 $('mais').onclick = () => zum(1); $('menos').onclick = () => zum(-1); $('tudo').onclick = () => { BU.apaga(); const c = document.body.classList.contains('com') || ES.ligada(), l = largo(); guardaV(); map.fitBounds([[-50.9, -13.6], [-45.5, -5]], {animate: false, padding: {right: c && l ? 440 : 6, left: 6, top: l ? 6 : 110, bottom: E.gav ? $('gv').offsetHeight + 6 : c && !l ? innerHeight * .46 : l ? 70 : 60}}); };
 if (!document.fullscreenEnabled) $('cheia').hidden = true; $('cheia').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); $('cad').onclick = async () => { $('mn').hidden = true; avisa('Montando o Excel dos erros de cadastro');      // para a equipe do GIS: um resumo e uma aba por tipo de erro
-  try { const [d, {planilha, baixa}] = await Promise.all([le('cadastro.json'), import('./xlsx.js?v=12221501')]), por = d.tipos.map((t, i) => d.linhas.filter(l => l[0] === i)), cols = [['Código', 't', 16], ['Equipamento', 't', 20], ['Alimentador', 't', 14], ['Subestação', 't', 24], ['Polo', 't', 16], ['Trecho', 't', 10], ['No GIS', 't', 34], ['Observação', 't', 58], ['Latitude', 'g', 11], ['Longitude', 'g', 11]];
+  try { const [d, {planilha, baixa}] = await Promise.all([le('cadastro.json'), import('./xlsx.js?v=12221635')]), por = d.tipos.map((t, i) => d.linhas.filter(l => l[0] === i)), cols = [['Código', 't', 16], ['Equipamento', 't', 20], ['Alimentador', 't', 14], ['Subestação', 't', 24], ['Polo', 't', 16], ['Trecho', 't', 10], ['No GIS', 't', 34], ['Observação', 't', 58], ['Latitude', 'g', 11], ['Longitude', 'g', 11]];
     baixa(await planilha([{nome: 'Resumo', cols: [['Erro', 't', 32], ['O que está errado', 't', 80], ['O que muda no ARGOS', 't', 66], ['Quantos', 'n', 10]], linhas: d.tipos.map((t, i) => [...t, por[i].length])}, ...d.tipos.map((t, i) => ({nome: t[0].slice(0, 31), cols, linhas: por[i].map(([, n, e, al, tr, tem, obs, la, lo]) => { const a = AL.get(al) || {}; return [n, e, al, a.se || '', a.polo || '', tr, tem, obs, la, lo]; })}))]), 'ARGOS - Erros de cadastro do GIS.xlsx'); avisa(`Excel pronto: ${int(d.linhas.length)} erros`, 6000); } catch (e) { console.warn(e); avisa('Não consegui montar. Confira a internet e tente de novo.'); } };
-for (const [i, f] of [['pv', 'vencimento'], ['pc', 'cobertura'], ['po', 'conferir']]) $(i).onclick = async () => { $('mn').hidden = true; avisa('Montando a planilha', 20e3); try { avisa('Excel pronto: ' + await (await import('./planilhas.js?v=12221501'))[f]({AL, le, avisa, prazo: PZ, ano: H.getFullYear() + 1, ref: R.bases.os}), 9000); } catch (e) { console.warn(e); avisa('Não consegui montar. Confira a internet e tente de novo.'); } };
+for (const [i, f] of [['pv', 'vencimento'], ['pc', 'cobertura'], ['po', 'conferir']]) $(i).onclick = async () => { $('mn').hidden = true; avisa('Montando a planilha', 20e3); try { avisa('Excel pronto: ' + await (await import('./planilhas.js?v=12221635'))[f]({AL, le, avisa, prazo: PZ, ano: H.getFullYear() + 1, ref: R.bases.os}), 9000); } catch (e) { console.warn(e); avisa('Não consegui montar. Confira a internet e tente de novo.'); } };
 $('pes').onclick = () => { $('mn').hidden = true; PR.config(); }; extras({map, R, H8, V, fecha: () => { $('mn').hidden = true; }});
 $('menu').onclick = () => { const m = $('mn'); m.hidden = !m.hidden; $('menu').setAttribute('aria-expanded', !m.hidden); };
 const OLHO = {true: '<path d="M2 11C6 4 18 4 22 11C18 18 6 18 2 11Z"/><circle cx="12" cy="11" r="3.2"/>', false: '<path d="M2 11C6 4 18 4 22 11C18 18 6 18 2 11Z"/><path d="M4 20L20 2"/>'};
