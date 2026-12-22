@@ -1,7 +1,7 @@
 // A tabela da Prioridade numa página só dela, com o mapa do lado. A conta é a do mapa: o mesmo prioridade.js, o mesmo prioridade.json e os mesmos pesos deste navegador.
-import {prioridade, CP} from '../prioridade.js?v=12221127';
-import {COR} from '../etiquetas.js?v=12221127';
-import {planilha, baixa} from '../xlsx.js?v=12221127';
+import {prioridade, CP} from '../prioridade.js?v=12221151';
+import {COR} from '../etiquetas.js?v=12221151';
+import {planilha, baixa} from '../xlsx.js?v=12221151';
 const $ = i => document.getElementById(i), D = '../dados/', V = await fetch(D + 'versao.json', {cache: 'no-store'}).then(r => r.json()).then(j => '?v=' + j.v).catch(() => ''), le = u => fetch(D + u + V).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const guarda = (k, v) => { try { localStorage.setItem('argos22-' + k, JSON.stringify(v)); } catch {} }, lembra = (k, p) => { try { return JSON.parse(localStorage.getItem('argos22-' + k)) ?? p; } catch { return p; } };
 const NF = [0, 1, 2, 3].map(c => new Intl.NumberFormat('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c})), nf = (x, c = 1) => NF[c].format(x), km = m => m < 950 ? nf(m, 0) + ' m' : nf(m / 1000, m < 99950 ? 1 : 0) + ' km', sa = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), d8 = n => n ? `${String(n % 100).padStart(2, '0')}/${String(Math.floor(n / 100) % 100).padStart(2, '0')}/${Math.floor(n / 1e4)}` : '';
